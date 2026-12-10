@@ -91,20 +91,7 @@ The difference between the records grows by 0.16 hPa a year (0.01 to 0.31; Figur
 
 *Figure 4. Yearly mean of this record minus MERRA-2 (hPa), 2015 to 2024, with the fitted line; the dotted line marks the start of the remote source in 2022.*
 
-The trend in the difference is weak evidence. It rests on ten values and its lower limit is only 0.01 hPa a year, so with each year left out in turn the interval includes zero in 8 of the 10 cases, although the slope stays between +0.11 and +0.24 and no single year drives it. With both records calculated from the dew point, the interval includes zero in 4 of the 10 cases.
-
-| Year left out | This record, hPa a year | MERRA-2, hPa a year | Difference, hPa a year (95% confidence interval) |
-|---|---|---|---|
-| 2015 | +0.27 | +0.03 | +0.24 (+0.10 to +0.37) |
-| 2016 | +0.28 | +0.13 | +0.15 (-0.03 to +0.33) |
-| 2017 | +0.26 | +0.12 | +0.14 (-0.02 to +0.30) |
-| 2018 | +0.27 | +0.12 | +0.15 (-0.01 to +0.31) |
-| 2019 | +0.27 | +0.11 | +0.16 (-0.00 to +0.32) |
-| 2020 | +0.27 | +0.11 | +0.16 (-0.01 to +0.32) |
-| 2021 | +0.26 | +0.12 | +0.15 (-0.01 to +0.30) |
-| 2022 | +0.30 | +0.11 | +0.19 (+0.03 to +0.34) |
-| 2023 | +0.24 | +0.07 | +0.16 (-0.02 to +0.34) |
-| 2024 | +0.29 | +0.17 | +0.11 (-0.06 to +0.29) |
+The trend in the difference is weak evidence. It rests on ten values and its lower limit is only 0.01 hPa a year, so with each year left out in turn the interval includes zero in 8 of the 10 cases, although the slope stays between +0.11 and +0.24. With both records calculated from the dew point, the interval includes zero in 4 of the 10 cases. All ten fits are in `results.txt`.
 
 The sources behind this record also changed. For each day the file lists the sources Visual Crossing used. DNAA, the code of Abuja's airport, appears on 3,381 days, and two numeric station codes on 3,374 and 3,301 days. On 197 days before 2022 no station is listed, 185 of them in 2015, 2017 and 2018. From 2022 a source called remote appears on 827 of 1,096 days, and on none before; Visual Crossing's documentation gives satellite and radar observations as the most common examples of remote sources. The station codes appear on about the same number of days in every year from 2019, so the source list shows no change in 2020. A change of sources can put an inhomogeneity into a record, which a trend test then reads as a trend.
 
@@ -124,8 +111,6 @@ With these two records I cannot tell how much of the rise is in the air and how 
 ## Data
 
 Daily data for Abuja from Visual Crossing (visualcrossing.com), 1 January 2015 to 31 December 2024: location "Abuja, Nigeria", metric units, one row per day, saved as an Excel file. The script also reads the same data saved as CSV, and uses the columns datetime, temp, humidity, dew, sealevelpressure, solarenergy and stations. The file is not included. Visual Crossing blends reports from weather stations with other sources and revises its data, so a new download for the same place and dates may differ slightly from mine. `monthly_means.csv` holds the monthly means calculated from it, and `results.txt` holds everything the script prints.
-
-In the stations column, DNAA is the code of Nnamdi Azikiwe International Airport, Abuja. On 2 days the column holds one long code that looks like two codes run together; the script counts it as written.
 
 The record has no pressure value on 334 of the days, most of them in 2015, 2017 and 2018. Those days are given the mean pressure of the record. The formula uses the pressure at the station, and the file gives the pressure reduced to sea level. Neither substitution changes the calculated vapour pressure by more than 0.01 hPa.
 
